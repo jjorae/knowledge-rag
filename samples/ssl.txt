@@ -1,0 +1,6 @@
+# SSL 인증서 오류 대응
+문서번호: LAB-SSL-002
+증상: Java에서 PKIX path building failed가 발생한다.
+서버의 인증서 체인과 JVM truststore를 확인한다.
+승인된 CA 인증서를 사용하고 인증서 검증을 끄지 않는다.
+가상 담당팀: 플랫폼지원팀.

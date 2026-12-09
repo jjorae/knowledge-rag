@@ -1,0 +1,6 @@
+# SAP OData CSRF 오류 대응
+문서번호: LAB-SAP-001
+증상: POST 요청에서 HTTP 403 CSRF token validation failed.
+조치: GET 요청 헤더 X-CSRF-Token: Fetch로 토큰을 발급받는다.
+발급받은 토큰과 같은 세션의 Cookie를 POST 요청에 함께 전달한다.
+실습 환경의 검증코드는 LAB-CSRF-27이다.
