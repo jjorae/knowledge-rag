@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<title>RAG Lab</title>
+<style>
+    body{font:16px sans-serif;max-width:800px;margin:40px auto;padding:16px}
+    textarea{width:100%;box-sizing:border-box}pre{white-space:pre-wrap}
+    button{padding:8px 16px;margin:8px 0}
+</style>
+<h1>업무 지식 검색 Lab</h1>
+<input id="file" type="file"><button id="upload">문서 등록</button>
+<p id="status"></p>
+<textarea id="q" rows="4" placeholder="업무 질문"></textarea>
+<button id="ask">질문하기</button>
+<h2>답변</h2><pre id="answer"></pre>
+<h2>검색된 출처</h2><pre id="sources"></pre>
+<script>
+    const $ = id => document.getElementById(id);
+    $('upload').onclick = async () => {
+        if (!$('file').files.length) return;
+        const f = new FormData(); f.append('file', $('file').files[0]);
+        try {
+            const r = await fetch('/api/documents',{method:'POST',body:f});
+            if(!r.ok) throw Error('HTTP '+r.status);
+            $('status').textContent = JSON.stringify(await r.json());
+        } catch(e) { $('status').textContent = e.message; }
+    };
+    $('ask').onclick = async () => {
+        $('answer').textContent = '검색 및 답변 생성 중...';
+        $('sources').textContent = '';
+        try {
+            const r = await fetch('/api/chat',{method:'POST',
+                headers:{'Content-Type':'application/json'},
+                body:JSON.stringify({question:$('q').value})});
+            if(!r.ok) throw Error('HTTP '+r.status);
+            const d = await r.json(); $('answer').textContent = d.answer;
+            $('sources').textContent = d.sources.map((s,i) =>
+                `[${i+1}] ${s.fileName} / chunk ${s.chunkIndex}`).join('\n');
+        } catch(e) { $('answer').textContent = e.message; }
+    };
+</script>
+</html>
