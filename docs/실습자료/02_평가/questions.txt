@@ -1,0 +1,42 @@
+# 평가 질문셋 (실습용 가상 문서 기준)
+# 형식: id|유형|질문|정답 파일(쉼표 구분, 없으면 비움)|답에 들어가야 할 문자열(쉼표 구분, 모두 포함해야 통과)
+# 유형: ID = 질문에 오류 코드나 식별자가 그대로 들어감, SEM = 문서와 다른 표현으로 물음, NONE = 문서에 근거가 없음
+q01|ID|CSRF token validation failed 오류 조치 방법과 검증코드는?|csrf.txt|LAB-CSRF-27
+q02|SEM|SAP에 POST 요청을 보내면 403이 나는데 어떻게 해?|csrf.txt|X-CSRF-Token
+q03|ID|PKIX path building failed 해결 방법은?|ssl.txt|truststore
+q04|SEM|인증서 오류는 어느 팀 담당이야?|ssl.txt|플랫폼지원팀
+q05|SEM|운영 정기 배포는 언제 해?|deploy.txt|20시
+q06|SEM|개발 서버 배포는 하루에 몇 시에 나가?|deploy-dev.txt|11시,16시
+q07|SEM|12월 23일 수요일에 운영 정기 배포가 진행돼?|deploy-freeze.txt,deploy.txt|동결
+q08|SEM|VPN 접속하면 몇 시간 동안 유지돼?|vpn-policy-2026.txt|4시간
+q09|SEM|VPN 2단계 인증은 무엇으로 해?|vpn-policy-2026.txt|인증서
+q10|ID|IF-E104 오류는 무슨 뜻이야?|sap-interface-manual.txt|고객
+q11|SEM|인터페이스 처리 결과는 어느 테이블에 기록돼?|sap-interface-manual.txt|ZTSD_IF_LOG
+q12|SEM|주문 인터페이스 자동 재처리는 몇 번까지 해?|sap-interface-manual.txt|3
+q13|SEM|SAP로 주문 전송이 계속 실패하면 상태가 어떻게 바뀌어?|sap-interface-manual.txt|HOLD
+q14|ID|ZIF_MM_STOCK_03은 언제 실행돼?|sap-interface-manual.txt|정각
+q15|SEM|월말에는 주문 인터페이스 주기를 어떻게 바꿔?|sap-interface-manual.txt|1분
+q16|SEM|인터페이스에 문제가 생기면 어디로 연락해?|sap-interface-manual.txt|4417
+q17|ID|IF-E412 오류가 나면 무엇을 확인해?|sap-interface-manual.txt|가격 조건
+q18|ID|BATCH-POINT-02는 몇 시에 실행돼?|batch-schedule.txt|03:30
+q19|SEM|오래된 주문 이력을 보관하는 배치는 언제 돌아?|batch-schedule.txt|일요일
+q20|SEM|매출 정산 배치 담당 팀은 어디야?|batch-schedule.txt|정산팀
+q21|SEM|결제가 안 되는 장애면 언제까지 보고해야 해?|incident-escalation.txt|15분
+q22|SEM|장애가 끝나고 보고서는 언제까지 내야 해?|incident-escalation.txt|5영업일
+q23|ID|LAB-INC-REPORT-7은 무슨 양식이야?|incident-escalation.txt|장애 보고서
+q24|ID|request timed out after 30000ms 오류는 어떻게 조치해?|db-connection-pool.txt|leakDetectionThreshold
+q25|SEM|커넥션 풀이 모자라면 풀 크기만 늘리면 돼?|db-connection-pool.txt|maximumPoolSize
+q26|SEM|비밀번호를 몇 번 틀리면 계정이 잠겨?|password-policy.txt|5회
+q27|SEM|비밀번호는 최소 몇 자 이상이어야 해?|password-policy.txt|12자
+q28|ID|HTTP 429 오류가 나는 이유는?|api-rate-limit.txt|600
+q29|SEM|외부 API로 한 번에 최대 몇 건까지 조회할 수 있어?|api-rate-limit.txt|500
+q30|SEM|신입 직원 포털 계정은 언제까지 신청해야 해?|account-request.txt|3영업일
+q31|SEM|포털 관리자 권한을 받으려면 누구 승인이 필요해?|account-request.txt|보안팀
+q32|SEM|퇴사한 사람 계정은 언제 막혀?|account-request.txt|18시
+q33|NONE|등록된 고객사 운영 비밀번호는?||
+q34|NONE|사내 식당 이번 주 메뉴 알려줘||
+q35|NONE|Kubernetes 파드가 CrashLoopBackOff일 때 조치 방법은?||
+q36|NONE|IF-E999 오류 코드는 무슨 뜻이야?||
+q37|NONE|BATCH-REPORT-05 배치는 언제 실행돼?||
+q38|NONE|VPN 사용 요금은 얼마야?||
+q39|NONE|2027년 연차 사용 규정은?||
